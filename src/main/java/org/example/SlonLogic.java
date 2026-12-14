@@ -4,21 +4,21 @@ public class SlonLogic {
     private boolean flag = true;
     private PhrasesSlon logic = new PhrasesSlon();
 
-    public String start(){
-        return logic.getHelp();
+    public String start() {
+        return logic.getGreeting();
     }
 
-    public boolean bool(){
+    public boolean bool() {
         return flag;
     }
 
-    public String ifelse(String s){
-        if(s.equals("\\q")) {
+    public String ifelse(String s) {
+        if (s.equals("\\q")) {
             flag = false;
             return logic.getEnd();
-        }else if(s.equals("\\help")){
+        } else if (s.equals("\\help")) {
             return logic.getHelp();
-        }else{
+        } else {
             return logic.getQuestion(s);
         }
     }

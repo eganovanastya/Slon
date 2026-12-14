@@ -6,9 +6,11 @@ import static org.junit.jupiter.api.Assertions.*;
 class PhrasesSlonTest {
 
     @Test
-    void helpIsNotNull() {
+    void greetingAndHelpAreDifferentAndNotBlank() {
         PhrasesSlon p = new PhrasesSlon();
-        assertNotNull(p.getHelp());
+        assertFalse(p.getGreeting().isBlank());
+        assertFalse(p.getHelp().isBlank());
+        assertNotEquals(p.getGreeting(), p.getHelp());
     }
 
     @Test
@@ -29,11 +31,12 @@ class PhrasesSlonTest {
         assertTrue(p.getQuestion("что угодно").contains("купи слона"));
     }
 
-
     @Test
     void questionHandlesEmptyInput() {
         PhrasesSlon p = new PhrasesSlon();
-        assertNotNull(p.getQuestion(""));
+        String result = p.getQuestion("");
+        assertTrue(result.contains("купи слона"));
+        assertTrue(result.startsWith("все говорят \""));
     }
 
     @Test

@@ -6,44 +6,43 @@ import static org.junit.jupiter.api.Assertions.*;
 class SlonLogicTest {
 
     @Test
-    void start() {
+    void startReturnsGreetingNotHelp() {
         SlonLogic l = new SlonLogic();
-        assertEquals(new PhrasesSlon().getHelp(), l.start());
+        PhrasesSlon p = new PhrasesSlon();
+        assertEquals(p.getGreeting(), l.start());
+        assertNotEquals(p.getHelp(), l.start());
     }
 
     @Test
-    void FlagIsTrue() {
+    void flagIsTrueByDefault() {
         SlonLogic l = new SlonLogic();
         assertTrue(l.bool());
     }
 
     @Test
-    void ifelseQTrue() {
+    void ifelseQReturnsEnd() {
         SlonLogic l = new SlonLogic();
         assertEquals(new PhrasesSlon().getEnd(), l.ifelse("\\q"));
     }
 
     @Test
-    void ifelseQFalse() {
+    void ifelseQStopsBot() {
         SlonLogic l = new SlonLogic();
         l.ifelse("\\q");
         assertFalse(l.bool());
     }
 
     @Test
-    void ifelseHelp() {
+    void ifelseHelpReturnsHelp() {
         SlonLogic l = new SlonLogic();
         assertEquals(new PhrasesSlon().getHelp(), l.ifelse("\\help"));
     }
 
-
     @Test
-    void ifelseDefault() {
+    void ifelseDefaultEchoesAndSaysBuyElephant() {
         SlonLogic l = new SlonLogic();
         String result = l.ifelse("Привет");
         assertTrue(result.contains("Привет"));
         assertTrue(result.contains("купи слона"));
     }
-
-
 }
