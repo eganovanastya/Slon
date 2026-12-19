@@ -16,32 +16,32 @@ class SlonLogicTest {
     @Test
     void flagIsTrueByDefault() {
         SlonLogic l = new SlonLogic();
-        assertTrue(l.bool());
+        assertTrue(l.isRunning());
     }
 
     @Test
     void ifelseQReturnsEnd() {
         SlonLogic l = new SlonLogic();
-        assertEquals(new PhrasesSlon().getEnd(), l.ifelse("\\q"));
+        assertEquals(new PhrasesSlon().getEnd(), l.respond("\\q"));
     }
 
     @Test
     void ifelseQStopsBot() {
         SlonLogic l = new SlonLogic();
-        l.ifelse("\\q");
-        assertFalse(l.bool());
+        l.respond("\\q");
+        assertFalse(l.isRunning());
     }
 
     @Test
     void ifelseHelpReturnsHelp() {
         SlonLogic l = new SlonLogic();
-        assertEquals(new PhrasesSlon().getHelp(), l.ifelse("\\help"));
+        assertEquals(new PhrasesSlon().getHelp(), l.respond("\\help"));
     }
 
     @Test
     void ifelseDefaultEchoesAndSaysBuyElephant() {
         SlonLogic l = new SlonLogic();
-        String result = l.ifelse("Привет");
+        String result = l.respond("Привет");
         assertTrue(result.contains("Привет"));
         assertTrue(result.contains("купи слона"));
     }

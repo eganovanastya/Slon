@@ -13,9 +13,9 @@ public class SlonConsole {
 
     public void output(){
         System.out.println(outIn.start());
-        while (outIn.bool() == true){
+        while (outIn.isRunning() == true){
             String s = sc.nextLine();
-            System.out.println(outIn.ifelse(s));
+            System.out.println(outIn.respond(s));
         }
     }
 }

@@ -8,11 +8,11 @@ public class SlonLogic {
         return logic.getGreeting();
     }
 
-    public boolean bool() {
+    public boolean isRunning() {
         return flag;
     }
 
-    public String ifelse(String s) {
+    public String respond(String s) {
         if (s.equals("\\q")) {
             flag = false;
             return logic.getEnd();
